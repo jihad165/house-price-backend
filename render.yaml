@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: house-price-backend
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: ENV
+        value: production
+      - key: DEBUG
+        value: "false"
+      - key: CORS_ORIGINS
+        value: "*"
+      - key: MODEL_PATH
+        value: models/house_price.pkl
+      - key: LOCATIONS_PATH
+        value: models/locations.json
+    healthCheckPath: /health
